@@ -11,6 +11,7 @@ import com.usctest.app.data.model.StateOfficials
 import com.usctest.app.data.model.TestVersion
 import com.usctest.app.data.model.ThemeMode
 import com.usctest.app.data.model.UserSettings
+import com.usctest.app.ui.common.toDisplayDateOrRaw
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -92,7 +93,7 @@ class SettingsViewModel(
     fun checkForContentUpdates() {
         viewModelScope.launch {
             val message = when (val result = officialsRepository.checkForContentUpdates()) {
-                is ContentUpdateResult.Updated -> "Updated to ${result.updatedAt}"
+                is ContentUpdateResult.Updated -> "Updated to ${result.updatedAt.toDisplayDateOrRaw()}"
                 is ContentUpdateResult.AlreadyCurrent -> "Already up to date"
                 is ContentUpdateResult.Failed -> result.reason
             }

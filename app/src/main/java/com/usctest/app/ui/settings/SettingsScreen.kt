@@ -55,6 +55,7 @@ import com.usctest.app.data.model.TestVersion
 import com.usctest.app.data.model.TestVersionSetting
 import com.usctest.app.data.model.ThemeMode
 import com.usctest.app.ui.common.SelectableList
+import com.usctest.app.ui.common.toDisplayDateOrRaw
 import com.usctest.app.ui.common.rememberViewModel
 
 @Composable
@@ -210,7 +211,7 @@ fun SettingsScreen(
             SettingsSection(title = "Content") {
                 SettingsInfoRow(
                     label = "Officials data last updated",
-                    value = uiState.officialsUpdatedAt.take(10),
+                    value = uiState.officialsUpdatedAt.toDisplayDateOrRaw(),
                     showTopDivider = false,
                 )
                 SettingsRow(
@@ -269,6 +270,8 @@ fun SettingsScreen(
                     if (hasReps) showRepPicker = true
                 },
                 modifier = Modifier.fillMaxSize(),
+                searchable = true,
+                searchPlaceholder = "Search states",
             )
         }
     }
@@ -347,7 +350,7 @@ fun SettingsScreen(
         AlertDialog(
             onDismissRequest = { showResetConfirm = false },
             title = { Text("Reset all progress?") },
-            text = { Text("Mastery levels, attempt history, and streaks will be permanently deleted. This can't be undone.") },
+            text = { Text("Mastery levels and attempt history will be permanently deleted. This can't be undone.") },
             confirmButton = {
                 TextButton(onClick = { viewModel.resetProgress(); showResetConfirm = false }) { Text("Reset") }
             },

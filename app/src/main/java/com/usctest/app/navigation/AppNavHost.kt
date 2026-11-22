@@ -136,6 +136,7 @@ fun AppNavHost(appContainer: AppContainer) {
             composable(Routes.PROFILE) {
                 ProfileScreen(
                     settingsRepository = appContainer.settingsRepository,
+                    officialsRepository = appContainer.officialsRepository,
                     onBack = { navController.popBackStack() },
                 )
             }

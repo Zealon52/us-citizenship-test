@@ -52,8 +52,8 @@ import com.adamglin.phosphoricons.regular.User
 import com.usctest.app.data.ProgressRepository
 import com.usctest.app.data.QuestionRepository
 import com.usctest.app.data.SettingsRepository
-import com.usctest.app.data.model.TestVersion
 import com.usctest.app.ui.common.rememberViewModel
+import com.usctest.app.ui.common.timeOfDayGreeting
 import com.usctest.app.ui.theme.SuccessGreen
 
 @Composable
@@ -143,7 +143,7 @@ fun HomeScreen(
 
         AllQuestionsRow(totalQuestionCount = uiState.totalQuestionCount, onClick = onOpenAllQuestions)
 
-        InfoPanel(activeTestVersion = uiState.activeTestVersion)
+        InfoPanel()
     }
 }
 
@@ -155,8 +155,9 @@ private fun HomeHeader(greetingName: String?, onOpenProfile: () -> Unit) {
         verticalAlignment = Alignment.Top,
     ) {
         Column {
+            val greeting = timeOfDayGreeting()
             Text(
-                text = if (greetingName.isNullOrBlank()) "Good morning" else "Good morning, $greetingName",
+                text = if (greetingName.isNullOrBlank()) greeting else "$greeting, $greetingName",
                 style = MaterialTheme.typography.headlineLarge,
             )
             Text(
@@ -363,8 +364,7 @@ private fun AllQuestionsRow(totalQuestionCount: Int, onClick: () -> Unit) {
 }
 
 @Composable
-private fun InfoPanel(activeTestVersion: TestVersion) {
-    val versionLabel = if (activeTestVersion == TestVersion.V2025) "2025" else "2008"
+private fun InfoPanel() {
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.large,
@@ -381,7 +381,7 @@ private fun InfoPanel(activeTestVersion: TestVersion) {
                 modifier = Modifier.size(18.dp),
             )
             Text(
-                text = "Based on the official USCIS $versionLabel Naturalization Civics Test guidelines. " +
+                text = "Based on the official USCIS Naturalization Civics Test guidelines. " +
                     "Current for all state representatives.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,

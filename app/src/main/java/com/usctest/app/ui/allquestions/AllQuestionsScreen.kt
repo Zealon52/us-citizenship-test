@@ -1,7 +1,6 @@
 package com.usctest.app.ui.allquestions
 
 import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,7 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -22,13 +20,9 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,7 +31,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -49,10 +42,8 @@ import com.usctest.app.data.OfficialsRepository
 import com.usctest.app.data.ProgressRepository
 import com.usctest.app.data.QuestionRepository
 import com.usctest.app.data.SettingsRepository
-import com.usctest.app.data.local.MasteryLevel
 import com.usctest.app.ui.common.AnswerContent
 import com.usctest.app.ui.common.rememberViewModel
-import com.usctest.app.ui.theme.SuccessGreen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -156,17 +147,12 @@ private fun QuestionCard(item: QuestionListItem) {
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.weight(1f),
             )
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (item.hasAttempts) {
-                    MasteryRing(level = item.masteryLevel, modifier = Modifier.padding(end = 8.dp))
-                }
-                Icon(
-                    imageVector = PhosphorIcons.Regular.CaretDown,
-                    contentDescription = if (expanded) "Collapse" else "Expand",
-                    modifier = Modifier.rotate(chevronRotation),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            Icon(
+                imageVector = PhosphorIcons.Regular.CaretDown,
+                contentDescription = if (expanded) "Collapse" else "Expand",
+                modifier = Modifier.rotate(chevronRotation),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
 
         if (expanded) {
@@ -180,38 +166,6 @@ private fun QuestionCard(item: QuestionListItem) {
                     modifier = Modifier.padding(top = 6.dp),
                 )
             }
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun MasteryRing(level: MasteryLevel, modifier: Modifier = Modifier) {
-    val (progress, ringColor, label) = when (level) {
-        MasteryLevel.NEW -> Triple(0f, Color.LightGray, "New — attempted, no correct answers yet")
-        MasteryLevel.LEARNING -> Triple(0.35f, MaterialTheme.colorScheme.onSurfaceVariant, "Learning")
-        MasteryLevel.FAMILIAR -> Triple(0.70f, MaterialTheme.colorScheme.onSurface, "Familiar")
-        MasteryLevel.MASTERED -> Triple(1f, SuccessGreen, "Mastered")
-    }
-
-    TooltipBox(
-        positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(),
-        tooltip = { PlainTooltip { Text(label) } },
-        state = rememberTooltipState(),
-    ) {
-        Box(modifier = modifier.size(20.dp)) {
-            CircularProgressIndicator(
-                progress = { 1f },
-                modifier = Modifier.fillMaxSize(),
-                color = Color.LightGray.copy(alpha = 0.3f),
-                strokeWidth = 3.dp,
-            )
-            CircularProgressIndicator(
-                progress = { progress },
-                modifier = Modifier.fillMaxSize(),
-                color = ringColor,
-                strokeWidth = 3.dp,
-            )
         }
     }
 }

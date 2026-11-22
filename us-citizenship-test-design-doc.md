@@ -410,8 +410,8 @@ No `TopAppBar` either — a plain "Settings" header text, same pattern as Progre
 
 ## Open items for the later theme pass
 
-- Concrete color palette (currently generic Material 3 blue in `Theme.kt`)
-- Exact type scale / font choice
+**Done (verified against code 2026-10-03):** concrete color palette (`Color.kt` implements the full DESIGN.md iOS-native token set — accent blue, neutrals, status colors, light+dark) and exact type scale/font choice (`Type.kt` uses the bundled Inter variable font across the full Material 3 type scale, matching the Stitch design system).
+
 - Spacing scale (currently ad hoc `8.dp`/`16.dp`/`24.dp` values inline)
 - Whether the avatar shows an initial, a generated color avatar, or an actual photo/picker (currently a plain generic person icon everywhere)
 - Motion/transition style between screens

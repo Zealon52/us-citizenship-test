@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.usctest.app.domain.AnswerDisplay
+import com.usctest.app.ui.theme.SuccessGreen
 
 /** Renders a formatted [AnswerDisplay] — shared between All Questions (tap-to-reveal) and
  * Recall Mode (post-submit feedback) so the "what's the right answer" visual language matches. */
@@ -65,14 +66,15 @@ fun AnswerContent(display: AnswerDisplay, modifier: Modifier = Modifier) {
     }
 }
 
-/** Answers read as visually distinct from questions: regular weight, muted color, one step down in size. */
+/** Answers are the payload users are trying to memorize, so they're bolder and larger than the
+ * question and colored to stand out, rather than reading as secondary/muted detail. */
 @Composable
 fun AnswerText(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        style = MaterialTheme.typography.bodyMedium,
-        fontWeight = FontWeight.Normal,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold,
+        color = SuccessGreen,
         modifier = modifier,
     )
 }

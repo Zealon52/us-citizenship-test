@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.usctest.app.data.SettingsRepository
 import com.usctest.app.ui.common.DatePickerField
+import com.usctest.app.ui.common.FilingDateHint
 import com.usctest.app.ui.common.LabeledTextField
 import com.usctest.app.ui.common.rememberViewModel
 import kotlinx.datetime.LocalDate
@@ -78,12 +79,7 @@ fun ProfileSetupScreen(
                     date = filingDate,
                     onDateSelected = { filingDate = it },
                 )
-                Text(
-                    text = "When you filed Form N-400 — determines which official question set applies " +
-                        "(2008 test before Oct 20, 2025; 2025 test on or after).",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                FilingDateHint()
             }
 
             val canContinue = name.isNotBlank() && testDate != null && filingDate != null

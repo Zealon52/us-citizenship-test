@@ -14,7 +14,7 @@ object ReminderMessages {
 
     private val pool = listOf(
         Message("Time for a quick civics review", "A few minutes of practice keeps your answers sharp for the interview."),
-        Message("Keep your streak going", "Today's practice session is waiting for you."),
+        Message("Keep the momentum going", "Today's practice session is waiting for you."),
         Message("A little goes a long way", "Review a few questions today — recall gets easier with repetition."),
         Message("Ready for today's practice?", "Your civics questions are ready whenever you are."),
         Message("Don't lose momentum", "Even a short session today keeps what you've learned fresh."),

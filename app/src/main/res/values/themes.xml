@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.UsCitizenshipTest" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.UsCitizenshipTest" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- Matches the adaptive icon's own background (@color/ic_launcher_background) so the
+             Android 12+ system splash screen's backdrop and the icon's background are identical —
+             otherwise a faint seam shows where the icon's shape meets a mismatched backdrop color. -->
+        <item name="android:windowSplashScreenBackground">@color/ic_launcher_background</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@color/ic_launcher_background</item>
+    </style>
 </resources>
